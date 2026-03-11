@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRMS Lite</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>HRMS Lite</h1>
+        <p>Manage employees and daily attendance in one place.</p>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Add Employee</h2>
+          <form id="employee-form">
+            <input name="employee_id" placeholder="Employee ID" required />
+            <input name="full_name" placeholder="Full Name" required />
+            <input type="email" name="email" placeholder="Email Address" required />
+            <input name="department" placeholder="Department" required />
+            <button type="submit">Add Employee</button>
+          </form>
+          <p id="employee-feedback" class="feedback"></p>
+        </article>
+
+        <article class="card">
+          <h2>Mark Attendance</h2>
+          <form id="attendance-form">
+            <select name="employee_id" id="attendance-employee" required>
+              <option value="">Select Employee</option>
+            </select>
+            <input type="date" name="attendance_date" required />
+            <select name="status" required>
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+            </select>
+            <button type="submit">Mark Attendance</button>
+          </form>
+          <div class="inline">
+            <input type="date" id="attendance-filter-date" />
+            <button id="filter-attendance">Filter by Date</button>
+            <button id="clear-filter" class="secondary">Clear</button>
+          </div>
+          <p id="attendance-feedback" class="feedback"></p>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Employees</h2>
+          <div id="employees-state" class="state">Loading employees...</div>
+          <ul id="employee-list" class="list"></ul>
+        </article>
+
+        <article class="card">
+          <h2>Attendance Records</h2>
+          <div id="attendance-state" class="state">Loading attendance...</div>
+          <ul id="attendance-list" class="list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
